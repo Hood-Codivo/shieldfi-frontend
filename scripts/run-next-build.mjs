@@ -2,11 +2,11 @@ import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
 import fs from "node:fs/promises";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 const require = createRequire(import.meta.url);
-const workspaceRoot = path.resolve(import.meta.dirname, "..");
-const requestedDistDir =
-  process.env.NEXT_DIST_DIR?.trim() || path.join("..", ".next-frontend-out");
+const workspaceRoot = fileURLToPath(new URL("..", import.meta.url));
+const requestedDistDir = process.env.NEXT_DIST_DIR?.trim() || ".next";
 let distDirName = requestedDistDir;
 
 try {
